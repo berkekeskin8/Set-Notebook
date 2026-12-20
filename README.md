@@ -1,111 +1,74 @@
 # Set Defteri
 
-Arkadaş grubu için ortak spor defteri: set ve kilo kaydı, ne zaman ağırlık artırılacağını söyleyen koç, kalori hesaplayıcı, herkesin programı ve değişiklik geçmişi. Türkçe, İngilizce ve İtalyanca. En fazla 20 kişilik grup.
+Arkadaş grupları için ortak antrenman defteri. Setlerini gir, koç bir sonraki ağırlığı söylesin; arkadaşlarının programlarını, ilerlemesini ve programı neden değiştirdiklerini tek yerden gör.
 
-Ücretli API yok, kurulacak program yok. Ortak veritabanı olarak Supabase'in ücretsiz planı kullanılır.
+**Türkçe · English · Italiano** · Ücretsiz · Açık kaynak (MIT) · Ücretli API yok
 
----
-
-## Kurulum: adım adım (yaklaşık 20 dakika)
-
-Üç iş yapacaksın: **(A)** Supabase'te ücretsiz veritabanı aç, **(B)** dosyaları GitHub'a yükle ve siteyi aç, **(C)** arkadaşlarına hesap aç.
-
-### A) Supabase: ortak veritabanı
-
-1. **supabase.com**'a gir, sağ üstten **Start your project**'e bas, GitHub hesabınla giriş yap.
-2. **New project**'e bas.
-   - *Name:* `set-defteri`
-   - *Database Password:* uzun bir şifre yaz ve bir yere kaydet (siteye girmek için değil, sadece veritabanı için).
-   - *Region:* **Central EU (Frankfurt)** veya sana en yakın Avrupa bölgesi.
-   - **Create new project**'e bas. 1–2 dakika hazırlanmasını bekle.
-3. Sol menüden **SQL Editor**'e gir.
-   - Bu klasördeki `setup.sql` dosyasını bilgisayarında not defteriyle aç, **hepsini** kopyala.
-   - SQL Editor'deki boş alana yapıştır, sağ alttaki **Run**'a bas.
-   - Altta "Success" yazmalı. (Bir uyarı penceresi çıkarsa "Run this query" de.)
-4. **Yeni kayıtları kapat** (yabancı biri hesap açamasın):
-   - Sol menü **Authentication** → **Sign In / Providers** (bazı sürümlerde **Providers** veya **Settings**).
-   - **Allow new users to sign up** seçeneğini **kapat** ve kaydet.
-   - **Email** sağlayıcısının açık kaldığından emin ol.
-5. **İki değeri kopyala:**
-   - Sol alttaki dişli **Project Settings** → **API** (veya üstteki **Connect** butonu).
-   - **Project URL** → `https://xxxxxxxx.supabase.co` gibi bir adres.
-   - **anon public** (yeni sürümlerde **publishable**) anahtar → uzun bir metin.
-   - ⚠️ **service_role** / **secret** anahtarını **asla** kopyalama, hiçbir yere yazma.
-
-### B) GitHub: siteyi yayınla
-
-1. **github.com**'da sağ üstteki **+** → **New repository**.
-   - *Repository name:* `set-defteri`
-   - **Public** seç (GitHub Pages ücretsiz planda herkese açık depoda çalışır. Kodda gizli bir şey yok, sorun değil).
-   - **Create repository**'ye bas.
-2. Açılan sayfada **uploading an existing file** bağlantısına tıkla.
-3. Bu zip'ten çıkan **tüm dosya ve klasörleri** (index.html, config.js, setup.sql, README.md, LICENSE, .gitignore ve **vendor** klasörü) sürükleyip bırak. En alttaki **Commit changes**'e bas.
-   - `vendor` klasörü mutlaka yüklensin, yoksa yazı tipi ve giriş çalışmaz.
-4. Depoda **config.js** dosyasına tıkla → sağ üstteki **kalem** (Edit) simgesi.
-   - `supabaseUrl: ""` tırnaklarının arasına Project URL'i yapıştır.
-   - `supabaseAnonKey: ""` tırnaklarının arasına anon / publishable anahtarı yapıştır.
-   - Sağ üstte **Commit changes…** → **Commit changes**.
-5. Depoda **Settings** → sol menüde **Pages**.
-   - *Source:* **Deploy from a branch**
-   - *Branch:* **main**, klasör **/ (root)** → **Save**.
-   - 1–3 dakika bekle, sayfayı yenile. Üstte `https://KULLANICI-ADIN.github.io/set-defteri/` adresi çıkar. Site bu.
-
-### C) Arkadaşlarına hesap aç (en fazla 20 kişi)
-
-1. Supabase'te **Authentication** → **Users** → **Add user** → **Create new user**.
-2. Arkadaşının e-postasını ve geçici bir şifre yaz (en az 8 karakter). **Auto Confirm User** kutusunu işaretle → **Create user**.
-3. Kendin dahil herkes için tekrarla.
-4. Arkadaşlarına site adresini, e-postalarını ve geçici şifrelerini gönder.
-
-### Arkadaşların ilk girişte ne yapacak?
-
-1. Siteyi açar, e-posta ve şifresiyle **Giriş**'e basar.
-2. "Sen kimsin?" kutusunda **kendi adını** seçer (Ahmet, Ege, Eray hazır). Listede yoksa adını yazıp **Listede yokum, beni ekle**'ye basar. Bu bir kez yapılır.
-3. **Hakkında** → **Hesap** bölümünden geçici şifresini kendi şifresiyle değiştirir.
-
-> Bir isim yanlış kişi tarafından sahiplenilirse: Supabase → **Table Editor** → `items` tablosunda o kişinin `people` satırındaki `owner` hücresini boşalt (NULL yap). Doğru kişi tekrar seçebilir.
-> Şifresini unutan olursa: Supabase → **Authentication** → **Users**'ta kişinin yanındaki menüden yeni şifre ver ya da kullanıcıyı silip yeniden oluştur. Silinen kullanıcının kayıtları kaybolmaz, sahipsiz kalır; kişi girişte adını yeniden seçer.
+> **EN:** A shared workout log for groups of friends. Log your sets, get a next-weight suggestion from a rule-based coach, track calories, and see everyone's programs and progress. Plain HTML/JS, no build step, free Supabase backend.
 
 ---
 
-## Günlük kullanım
+## Özellikler
 
-| Sekme | Ne yaparsın |
+- **Antrenman kaydı:** Programındaki günün hareketlerine kilo, tekrar ve RIR girersin.
+- **Koç:** Çift ilerleme kuralıyla "ağırlığı artır", "bu hafta artırma" ya da "biraz geri çek" der. Güç tahmini düşerse yorgunluk uyarısı verir, birden çok harekette düşüş varsa hafif hafta (deload) önerir.
+- **İlerleme:** Son ve en yüksek kilo, tahmini 1 tekrar maksimumu (e1RM) ve grafik.
+- **Programlar:** Herkesin kullandığı program bir kartta. Her değişiklik bir "neden" notuyla geçmişe kaydedilir. Arkadaşının programını tek tıkla kendine kopyalayabilirsin; fotoğraf veya PDF eklenebilir.
+- **Beslenme:** "200 g tavuk göğsü, 150 g pilav, 2 yumurta" yazınca kalori ve makroları hesaplar. Günlük hedef koyulabilir, listede olmayan yiyecek eklenebilir.
+- **Ücretsiz programlar:** Topluluğun önerdiği ücretsiz programlar ve açık kaynak araçlar, gün sayısına göre süzülebilir.
+- **Ortak veri:** Grup üyeleri aynı verileri canlı görür. Herkes yalnızca kendi kayıtlarını değiştirebilir.
+- **Üç dil:** Türkçe, İngilizce, İtalyanca.
+- **Yerel yapay zekâ (isteğe bağlı):** Serbest sorular için tarayıcıda çalışan bir dil modeli. API anahtarı gerekmez.
+
+## Teknoloji
+
+| Parça | Ne kullanıldı |
 |---|---|
-| **Bugünkü antrenman** | Günün hareketleri gelir. Her sete kilo, tekrar, RIR yaz → **Kaydet**. Koç bir dahaki sefer için "Ağırlığı artır / Bu hafta artırma / Biraz geri çek" der. **"82,5 kg doldur"** butonu önerilen kiloyu kutulara yazar. |
-| **İlerleme** | Hareketlerin son ve en yüksek kilosu, e1RM grafiği. Hareket adına basınca geçmiş ve grafik açılır. |
-| **Programlar** | Herkesin kullandığı program. Kendi programında **Düzenle** → değiştir → "Neden değiştirdin?" yaz → **Kaydet**. Arkadaşın programını **Bunu ben de kullanayım** ile kopyalarsın. Fotoğraf veya PDF ekleyebilirsin. |
-| **Beslenme** | "200 g tavuk göğsü, 150 g pilav, 2 yumurta" yaz → **Hesapla** → **Öğüne ekle**. Günlük kalori ve protein hedefini koyabilirsin. |
-| **Koç** | "leg press artırayım mı", "bu haftaki durumum", "rekorlarım", "100 g yulaf kaç kalori" gibi sorular. |
-| **Ücretsiz programlar** | Topluluğun önerdiği ücretsiz programlar ve açık kaynak araçlar. |
-| **Hakkında** | Sağlık uyarısı, gizlilik, telif ve lisanslar. Hesap, yedek indirme/geri yükleme, verilerimi sil. |
+| Arayüz | Tek dosya HTML + CSS + JavaScript, derleme adımı yok |
+| Veritabanı ve giriş | [Supabase](https://supabase.com) (Postgres, satır düzeyi güvenlik, canlı güncelleme), ücretsiz plan |
+| Yayın | GitHub Pages |
+| Yerel model | [WebLLM](https://github.com/mlc-ai/web-llm) + Qwen2.5-1.5B-Instruct, yalnızca kullanıcı isterse yüklenir |
+| Besin değerleri | [USDA FoodData Central](https://fdc.nal.usda.gov/) ortalamaları |
 
-Sağ üstteki **TR / EN / IT** ile dil değişir. Üstteki isimlere basarak arkadaşlarının sayfasına bakarsın. Yalnızca kendi sayfanda kayıt girebilirsin.
+## Dosyalar
 
----
+```
+index.html     Sitenin tamamı
+config.js      Supabase adresi ve herkese açık (anon / publishable) anahtar
+setup.sql      Veritabanı tablosu, güvenlik kuralları, başlangıç verisi
+vendor/        Supabase kütüphanesi ve Archivo yazı tipi (lisanslarıyla)
+```
 
-## Bilmen gerekenler
+## Kendi kopyanı kur
 
-- **1 hafta kimse girmezse** Supabase ücretsiz projeyi uyutur (veriler silinmez). Supabase panelinde projeye gir, **Restore project**'e bas. Sınav dönemlerinde birinin haftada bir siteyi açması yeterli.
-- **Ücretsiz plan sınırları:** 500 MB veritabanı, aylık 50.000 aktif kullanıcı. 20 kişilik grup için fazlasıyla yeter.
-- **config.js boşsa** site veriyi sadece her kişinin kendi tarayıcısında tutar. Hiçbir şey paylaşılmaz.
-- **Yerel yapay zekâ:** Koç sekmesinde "Yerel modeli yükle" (isteğe bağlı) Qwen2.5-1.5B modelini tarayıcıda çalıştırır. Ücretsiz, Chrome/Edge + WebGPU ister, ilk açılışta yaklaşık 1 GB indirir.
+1. **Supabase:** Ücretsiz bir proje aç. **SQL Editor**'de `setup.sql`'in tamamını çalıştır. **Authentication → Sign In / Providers**'ta yeni üye kaydını kapat.
+2. **Anahtar:** **Project Settings → API Keys**'ten Project URL'i ve **publishable** (ya da **anon**) anahtarı `config.js`'e yaz.
+   ⚠️ `secret` / `service_role` anahtarını asla bu dosyaya ya da depoya koyma.
+3. **GitHub Pages:** Depoyu fork'la ya da dosyaları yükle. **Settings → Pages → Deploy from a branch → main / (root)**.
+4. **Kullanıcılar:** **Authentication → Users → Add user → Create new user** (Auto Confirm işaretli). Grup en fazla 20 kişi.
+5. **İlk giriş:** Her üye e-posta ve şifresiyle girer, "Sen kimsin?" kutusunda kendi adını seçer.
 
-## Güvenlik
+`config.js` boş bırakılırsa site veriyi sadece her kişinin kendi tarayıcısında tutar; kurulum gerektirmez.
 
-- Veritabanında satır düzeyi güvenlik (RLS) açık. Giriş yapmamış biri hiçbir şey okuyamaz. Herkes sadece kendi kaydını ekler, değiştirir, siler. Bu kurallar `setup.sql` içinde.
-- Yeni üye kaydı kapalı. Hesapları sadece sen açarsın.
-- `config.js` içindeki anon / publishable anahtar herkese açık olmak için tasarlanmıştır; depoya koymak güvenlidir. **service_role / secret anahtarı asla koyma.**
-- Site, birinin başkası adına yazdığı kayıtları göstermez. Yedekten geri yüklenen ve veritabanından gelen tüm veriler doğrulanır. Ekrana yazılan her metin HTML olarak değil düz metin olarak işlenir.
-- Reklam, analiz, izleme yok. Yazı tipi ve Supabase kütüphanesi `vendor/` klasöründen yüklenir; Google'a veya başka bir CDN'e istek gitmez (yerel model hariç).
+## Güvenlik ve gizlilik
 
-## Telif ve lisanslar
+- Satır düzeyi güvenlik açık: giriş yapmamış biri hiçbir şey okuyamaz, herkes yalnızca kendi kaydını ekler, değiştirir ve siler.
+- Yeni üye kaydı kapalı; hesapları grup yöneticisi açar.
+- Başkası adına yazılmış kayıtlar gösterilmez. Veritabanından ve yedek dosyalarından gelen veriler doğrulanır. Ekrana yazılan her şey düz metin olarak işlenir.
+- Reklam, analiz ya da izleme kodu yok. Yazı tipi ve kütüphane depodan yüklenir; Google'a veya başka bir CDN'e istek gitmez (yerel model hariç).
+- Ücretsiz Supabase projeleri 1 hafta kullanılmazsa uyutulur; panelden **Restore project** ile geri açılır, veriler silinmez.
 
-- Kod: **MIT** (`LICENSE`).
-- Yazı tipi: **Archivo**, SIL Open Font License 1.1 (`vendor/fonts/OFL-Archivo.txt`).
-- **supabase-js** 2.119.2: MIT (`vendor/LICENSE-supabase-js.txt`).
-- **WebLLM** (@mlc-ai/web-llm, Apache-2.0) ve **Qwen2.5-1.5B-Instruct** (Apache-2.0): sadece kullanıcı butona basarsa indirilir, depoda yok.
-- Besin değerleri: **USDA FoodData Central** ortalamalarına göre yaklaşık değerler; kamu malı (CC0 1.0). https://fdc.nal.usda.gov/
-- Programlardan yalnızca hareket adları, set ve tekrar sayıları var. **Orijinal PDF'ler ve program fotoğrafları depoda yok.** "3 Day Full Body Mass Gain" PDF'i telifli bir üründür; "Guray's Hypertrophy Max" fotoğrafı başkasının tasarımıdır. Bunları herkese açık depoya koyma (`.gitignore` onları dışarıda tutar). İstersen sitedeki **Fotoğraf / PDF ekle** butonuyla sadece grubunun göreceği şekilde ekle.
+## Uyarılar
 
-Koç önerileri genel bilgidir, tıbbi tavsiye değildir. Ağrı veya sakatlık varsa antrenmanı bırakın.
+- Koç önerileri genel antrenman kurallarına dayanır, **tıbbi tavsiye değildir**. Ağrı veya sakatlıkta antrenmanı bırakın.
+- Besin değerleri yaklaşıktır.
+- Programlardan yalnızca hareket adları, set ve tekrar sayıları tutulur. Programların orijinal dokümanları ve görselleri bu depoda **yoktur**; telifli içerikleri herkese açık depoya koymayın.
+- Adı geçen ürün ve marka adları sahiplerine aittir; bu projenin onlarla bir bağı yoktur.
+
+## Lisans
+
+- Kod: [MIT](LICENSE)
+- Archivo yazı tipi: SIL Open Font License 1.1 (`vendor/fonts/OFL-Archivo.txt`)
+- supabase-js: MIT (`vendor/LICENSE-supabase-js.txt`)
+- WebLLM ve Qwen2.5-1.5B-Instruct: Apache-2.0
+- USDA FoodData Central: kamu malı (CC0 1.0)
