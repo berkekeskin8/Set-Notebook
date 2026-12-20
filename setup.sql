@@ -1,7 +1,4 @@
--- Set Defteri · Supabase kurulumu
--- Bu dosyanın TAMAMINI Supabase panelinde SQL Editor'e yapıştır ve Run'a bas. Bir kez yeterli.
 
--- 1) Tek tablo: tüm kayıtlar burada (kişiler, programlar, setler, öğünler, yiyecekler, dosyalar)
 create table if not exists public.items (
   col        text not null check (col in ('people','programs','logs','meals','foods','files')),
   id         text not null check (id ~ '^[A-Za-z0-9_-]{1,64}$'),
@@ -12,7 +9,7 @@ create table if not exists public.items (
 );
 create index if not exists items_owner_idx on public.items(owner);
 
--- 2) Güvenlik: satır düzeyinde erişim kuralları (RLS)
+
 alter table public.items enable row level security;
 revoke all on public.items from anon;
 
@@ -21,28 +18,28 @@ drop policy if exists items_insert on public.items;
 drop policy if exists items_update on public.items;
 drop policy if exists items_delete on public.items;
 
--- Giriş yapmış grup üyeleri her şeyi okuyabilir (herkes herkesinkini görür)
+
 create policy items_select on public.items for select to authenticated using (true);
--- Herkes sadece kendi adına kayıt ekleyebilir
+
 create policy items_insert on public.items for insert to authenticated with check (owner = (select auth.uid()));
--- Herkes sadece kendi kaydını değiştirebilir; sahipsiz başlangıç kayıtları ilk sahiplenen kişiye geçer
+
 create policy items_update on public.items for update to authenticated
   using (owner = (select auth.uid()) or owner is null) with check (owner = (select auth.uid()));
--- Herkes sadece kendi kaydını silebilir
+
 create policy items_delete on public.items for delete to authenticated using (owner = (select auth.uid()));
 
--- 3) updated_at'i otomatik güncelle
+
 create or replace function public.items_touch() returns trigger
 language plpgsql set search_path = '' as $$ begin new.updated_at = now(); return new; end $$;
 drop trigger if exists items_touch on public.items;
 create trigger items_touch before update on public.items for each row execute function public.items_touch();
 
--- 4) Canlı güncelleme (biri set girince diğerlerinin ekranı yenilenir)
+
 do $$ begin
   alter publication supabase_realtime add table public.items;
 exception when duplicate_object then null; end $$;
 
--- 5) Başlangıç verisi: Ahmet, Ege, Eray ve programları (sahipsiz; ilk giren kendi adını seçip sahiplenir)
+
 insert into public.items (col, id, data) values
   ('people', 'ahmet', '{"id":"ahmet","name":"Ahmet","program":"p-ahmet"}'::jsonb),
   ('people', 'ege', '{"id":"ege","name":"Ege","program":"p-ege"}'::jsonb),
