@@ -5,5 +5,5 @@
 // Buraya SADECE "anon" / "publishable" anahtarı yaz. "service_role" / "secret" anahtarını ASLA yazma.
 window.SET_DEFTERI_CONFIG = {
   supabaseUrl: "https://obdbqozzzshklxaihgjg.supabase.co",
-  supabaseAnonKey: ""   // örnek: "eyJhbGciOi..." ya da "sb_publishable_..."
+  supabaseAnonKey: "sb_publishable_D1zsglP9aPchfoecC9DxWw_qX34rzlz"   // örnek: "eyJhbGciOi..." ya da "sb_publishable_..."
 };
